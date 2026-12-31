@@ -1,9 +1,10 @@
 return {
   {
-    "stevearc/conform.nvim",
+    "mason-org/mason.nvim",
     opts = {
-      formatters_by_ft = {
-        nix = { "nixfmt" },
+      ensure_installed = {
+        "nixfmt",
+        "statix",
       },
     },
   },
@@ -12,6 +13,13 @@ return {
     opts = {
       linters_by_ft = {
         nix = { "statix", "deadnix" },
+      },
+      linters = {
+        deadnix = {
+          condition = function()
+            return vim.fn.executable("deadnix") == 1
+          end,
+        },
       },
     },
   },
